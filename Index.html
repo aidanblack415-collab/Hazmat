@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>HazMat Quiz – Definitions + Scenarios</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:20px; }
+    h1 { text-align:center; margin: 0 0 8px 0; }
+    .sub { text-align:center; color:#555; margin:0 0 18px 0; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .status { background:#111; color:#fff; padding:10px 12px; border-radius:10px; margin-bottom:14px; font-weight:800; }
+    .q { background:#fff; padding:16px; margin-bottom:14px; border-radius:10px; border:1px solid #ddd; }
+    .answers label { display:block; margin:8px 0; cursor:pointer; line-height:1.25; }
+    button { margin-top:10px; padding:8px 12px; cursor:pointer; font-weight:800; border-radius:10px; border:1px solid #ddd; background:#fff; }
+    .correct { color:#0b7a2a; font-weight:900; }
+    .incorrect { color:#b00020; font-weight:900; }
+    .explain { margin-top:8px; color:#222; }
+    .small { font-size: 0.92em; color:#555; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; border:1px solid #ddd; background:#fff; font-weight:800; margin-right:8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>HazMat – Definitions + Scenario Quiz</h1>
+    <p class="sub">Mix of straight definitions + longer scenarios (academy style). Click an answer → Check.</p>
+
+    <div id="status" class="status">Loaded ✅ If you see this, the quiz script is running.</div>
+
+    <div class="pill">Section: Definitions + ERG + ICS + Operations</div>
+    <div id="quiz"></div>
+  </div>
+
+<script>
+  // A=0, B=1, C=2, D=3
+  var quizData = [
+    // DEFINITIONS / BASICS
+    {
+      q: "1) Definition: A hazardous material (HazMat) is best defined as:",
+      a: [
+        "A. Any substance that is illegal to possess",
+        "B. Any substance that, because of quantity/concentration/physical or chemical properties, poses a risk to health, safety, property, or the environment",
+        "C. Any chemical found in a laboratory",
+        "D. Any biological agent only"
+      ],
+      c: 1,
+      e: "HazMat includes substances that pose risk due to their properties/quantity—health, safety, property, or environment."
+    },
+    {
+      q: "2) First responder awareness-level priority at an unknown spill is best summarized as:",
+      a: [
+        "A. Approach, identify, and stop the leak",
+        "B. Recognize the hazard, isolate/deny entry, and request appropriate resources",
+        "C. Open containers to confirm contents",
+        "D. Decontaminate victims before calling HazMat"
+      ],
+      c: 1,
+      e: "Early priorities: recognize/avoid, isolate/deny entry, and call specialized resources. Don’t take unnecessary exposure risks."
+    },
+    {
+      q: "3) In HazMat operations, the top priority is:",
+      a: [
+        "A. Evidence collection",
+        "B. Life safety",
+        "C. Property protection",
+        "D. Media communication"
+      ],
+      c: 1,
+      e: "Life safety comes first, then incident stabilization, then property/environment/evidence."
+    },
+    {
+      q: "4) ERG: If you have a UN/NA ID number (e.g., 1203), you should start in the ERG:",
+      a: [
+        "A. Yellow pages (ID number index)",
+        "B. Blue pages (name index)",
+        "C. Green pages (initial isolation/protective action distances) only",
+        "D. White pages only"
+      ],
+      c: 0,
+      e: "With an ID number, use the yellow index first to find the correct guide number."
+    },
+    {
+      q: "5) ERG: If you only know the chemical NAME (e.g., 'anhydrous ammonia'), you should start in the ERG:",
+      a: [
+        "A. Yellow pages",
+        "B. Blue pages (name index)",
+        "C. Green pages only",
+        "D. Orange guide pages first"
+      ],
+      c: 1,
+      e: "If you know the name, use the blue pages (name index) to locate the guide number."
+    },
+    {
+      q: "6) ERG green pages are primarily used for:",
+      a: [
+        "A. Firefighting foam selection",
+        "B. Initial isolation and protective action distances for certain TIH materials",
+        "C. Hospital treatment protocols",
+        "D. Criminal penalties for HazMat violations"
+      ],
+      c: 1,
+      e: "Green pages provide initial isolation/protective action distances, especially for TIH (toxic inhalation hazard) materials."
+    },
+    {
+      q: "7) Definition: 'Isolation' at a HazMat scene most directly means:",
+      a: [
+        "A. Determining the exact chemical by sampling",
+        "B. Keeping people away and denying entry to the hazard area",
+        "C. Decontaminating exposed victims",
+        "D. Arresting the driver/operator"
+      ],
+      c: 1,
+      e: "Isolation means controlling access—set a perimeter, keep people out, and prevent additional exposures."
+    },
+    {
+      q: "8) Definition: 'Hot Zone' typically refers to:",
+      a: [
+        "A. The media staging area",
+        "B. The area of contamination/exposure risk requiring highest protection",
+        "C. The command post",
+        "D. The hospital triage area"
+      ],
+      c: 1,
+      e: "The Hot Zone is the contamination/exposure area; highest PPE requirements and controlled entry."
+    },
+    {
+      q: "9) ICS: 'Transfer of command' is best described as:",
+      a: [
+        "A. An officer leaving the scene without notice",
+        "B. A formal process where command is passed with briefing and clear announcement",
+        "C. A supervisor taking over without informing anyone",
+        "D. Only allowed when the original IC is injured"
+      ],
+      c: 1,
+      e: "ICS requires a clear, formal transfer with briefing so the operation remains organized and safe."
+    },
+    {
+      q: "10) Decontamination is MOST accurately described as:",
+      a: [
+        "A. Collecting evidence for prosecution",
+        "B. Reducing/removing contaminants from people/equipment to prevent harm and spread",
+        "C. Ventilating a room only",
+        "D. Identifying the chemical by smell"
+      ],
+      c: 1,
+      e: "Decon prevents further injury and secondary contamination by removing/reducing contaminants."
+    },
+
+    // SCENARIO QUESTIONS
+    {
+      q: "11) Scenario (Unknown vapor): You arrive to a call of a leaking tanker at a busy intersection. You smell a strong chemical odor and see a visible vapor cloud drifting toward pedestrians. Two people nearby are coughing and rubbing their eyes. Your FIRST best action is:",
+      a: [
+        "A. Walk closer to read the placard and confirm contents",
+        "B. Move people away/upwind, establish an isolation perimeter, and request HazMat/fire",
+        "C. Attempt to plug the leak with available materials",
+        "D. Put the two coughing people into your patrol car to interview them"
+      ],
+      c: 1,
+      e: "Life safety + isolate/deny entry. Move civilians away (preferably upwind/uphill), establish perimeter, request HazMat. Avoid exposure."
+    },
+    {
+      q: "12) Scenario (Upwind/Uphill): At a spill on a sloped roadway, a liquid is flowing downhill into a storm drain. Where should you stage your initial safe position if wind direction is unknown?",
+      a: [
+        "A. Downhill and downwind to keep eyes on it",
+        "B. Uphill and upwind if possible; if wind unknown, default uphill and increase distance",
+        "C. Directly next to the storm drain",
+        "D. Inside a nearby building to avoid weather"
+      ],
+      c: 1,
+      e: "General rule: uphill, upwind, and upstream when possible. If wind unknown, increase distance and stay uphill."
+    },
+    {
+      q: "13) Scenario (Placard + ERG): A truck has a placard displaying 1993. You need initial response guidance quickly. Best step:",
+      a: [
+        "A. Blue pages, find 1993 by name",
+        "B. Yellow pages, look up 1993 to get the guide number",
+        "C. Green pages only",
+        "D. Call the driver to open the trailer for verification"
+      ],
+      c: 1,
+      e: "UN/NA numbers are looked up in the yellow pages (ID number index) to find the guide."
+    },
+    {
+      q: "14) Scenario (Victim management): A bystander ran through a white powder spill and is now covered in dust, coughing, and panicking. Fire/HazMat is 10 minutes out. Best action NOW is:",
+      a: [
+        "A. Put the person in your car immediately to calm them down",
+        "B. Keep them isolated from others, limit spread, and follow local guidance for gross decon only if safe (remove contaminated outer clothing if feasible)",
+        "C. Ask them to shake off the powder in a crowded area so you can see it better",
+        "D. Let them enter a public restroom to wash without supervision"
+      ],
+      c: 1,
+      e: "Prevent secondary contamination: isolate the exposed person, keep away from others, avoid putting them in your vehicle. Gross decon may be appropriate if safe and per policy."
+    },
+    {
+      q: "15) Scenario (Command post location): You arrive early at a HazMat incident and need to set up an initial command post. Best location is:",
+      a: [
+        "A. Inside the Hot Zone for best visibility",
+        "B. Upwind/uphill outside the isolation perimeter with safe access routes",
+        "C. Downwind so responders don’t smell fumes at CP",
+        "D. Right next to the spill so arriving units find you"
+      ],
+      c: 1,
+      e: "Command post should be in a safe area, typically upwind/uphill and outside the isolation zone."
+    },
+    {
+      q: "16) Scenario (TIH protective distances): You confirm a toxic inhalation hazard (TIH) material is involved. Where do you find initial isolation and protective action distances?",
+      a: [
+        "A. ERG green pages",
+        "B. ERG white pages",
+        "C. Driver’s bill of lading only",
+        "D. Orange guide pages only"
+      ],
+      c: 0,
+      e: "ERG green pages provide initial isolation and protective action distances for certain TIH materials."
+    },
+    {
+      q: "17) Scenario (Secondary device / suspicious container): During evacuation, you see multiple identical sealed containers placed deliberately near the perimeter, with no markings. Best action is:",
+      a: [
+        "A. Open one to identify the contents",
+        "B. Treat as suspicious—expand isolation, keep people away, notify HazMat/bomb squad per policy",
+        "C. Move containers to the curb to clear the roadway",
+        "D. Photograph for evidence and continue normal operations"
+      ],
+      c: 1,
+      e: "Unknown, intentionally placed containers can be HazMat or an IED risk. Do not handle; expand isolation and call specialized resources."
+    },
+    {
+      q: "18) Scenario (Responder safety / PPE): A supervisor orders you to enter a garage with unknown fumes to “see what’s leaking.” You have no respiratory protection. Best response:",
+      a: [
+        "A. Enter quickly and hold your breath",
+        "B. Refuse entry and follow recognize/avoid—request HazMat with proper PPE",
+        "C. Enter only if you bring a flashlight",
+        "D. Enter if you stand near the door"
+      ],
+      c: 1,
+      e: "Without proper PPE and identification, you should not enter. Recognize/avoid and request properly equipped responders."
+    },
+    {
+      q: "19) Scenario (Evacuation vs shelter-in-place): A vapor cloud is moving toward a neighborhood. Roads are clogged, and moving everyone would take time. If guidance recommends it, which is often appropriate?",
+      a: [
+        "A. Tell everyone to go outside to watch",
+        "B. Shelter-in-place: go indoors, close windows/doors, turn off HVAC if directed",
+        "C. Have people drive through the cloud quickly",
+        "D. Ignore it and wait for HazMat"
+      ],
+      c: 1,
+      e: "Depending on conditions, shelter-in-place can reduce exposure when evacuation is unsafe or impractical. Follow incident command guidance."
+    },
+    {
+      q: "20) Scenario (Runoff control): A corrosive liquid is running toward a storm drain. You are not HazMat-trained for entry. The safest immediate measure is:",
+      a: [
+        "A. Block the drain with your hands and rags",
+        "B. Stay out of the hazard area; notify HazMat and consider perimeter expansion; use only safe, non-exposure actions if available per policy",
+        "C. Sweep the liquid into the drain to remove it",
+        "D. Pour water to dilute it without knowing the chemical"
+      ],
+      c: 1,
+      e: "Don’t risk exposure. Notify HazMat; avoid actions that increase reaction/spread. Only take actions that do not put you into danger per policy."
+    }
+  ];
+
+  function buildQuiz() {
+    var quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    for (var i = 0; i < quizData.length; i++) {
+      var div = document.createElement("div");
+      div.className = "q";
+
+      var html = "";
+      html += "<div><b>Q" + (i+1) + ".</b> " + quizData[i].q + "</div>";
+      html += "<div class='answers'>";
+
+      for (var j = 0; j < quizData[i].a.length; j++) {
+        html += "<label><input type='radio' name='q" + i + "' value='" + j + "'> " + quizData[i].a[j] + "</label>";
+      }
+
+      html += "</div>";
+      html += "<button onclick='checkAnswer(" + i + ")'>Check</button>";
+      html += "<div id='r" + i + "' class='small'></div>";
+
+      div.innerHTML = html;
+      quiz.appendChild(div);
+    }
+  }
+
+  function checkAnswer(i) {
+    var sel = document.querySelector("input[name='q" + i + "']:checked");
+    var res = document.getElementById("r" + i);
+
+    if (!sel) {
+      res.innerHTML = "<span class='incorrect'>Select an answer first.</span>";
+      return;
+    }
+
+    var picked = parseInt(sel.value, 10);
+    var correct = quizData[i].c;
+
+    if (picked === correct) {
+      res.innerHTML = "<span class='correct'>Correct.</span><div class='explain'>" + quizData[i].e + "</div>";
+    } else {
+      res.innerHTML = "<span class='incorrect'>Incorrect.</span><div class='explain'>" + quizData[i].e + "</div>";
+    }
+  }
+
+  window.checkAnswer = checkAnswer;
+  buildQuiz();
+</script>
+</body>
+</html>
